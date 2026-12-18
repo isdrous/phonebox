@@ -604,6 +604,7 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
       "s.display.theme.terminal": "ترمینال",
       "s.display.theme.neumorphism": "نئومورفیسم",
       "s.display.theme.depth": "عمق",
+      "s.display.theme.deck": "Deck",
       "s.display.accent": "رنگ تأکید",
       "s.display.artTint": "رنگ‌آمیزی پس‌زمینه با جلد آلبوم",
       "s.display.orientation": "جهت صفحه",

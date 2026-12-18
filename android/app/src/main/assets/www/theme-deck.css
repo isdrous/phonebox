@@ -1,0 +1,134 @@
+/* Deck theme (Settings › Display › Theme): the panel as a hardware-style key deck. Near-black page with a faint
+   angular line pattern, square-cornered keys with a soft bevel, big centred icons with the label underneath, and a
+   coloured rim that lights up in the key's own colour when it is pressed or a toggle is on. Widgets become dark slabs
+   that sit flush with the keys.
+   Drawn from scratch for PhoneBox in the general idiom of LCD macro-key controllers; it uses no third-party artwork.
+   The selectors sit on <html> because widgets read the metric colours from document.documentElement (see
+   theme-instrument.css). This file targets Chromium 80 like the rest of the panel: no :is(), no color-mix() without a
+   fallback, and container units only after a plain fallback. */
+
+html[data-theme="deck"] {
+  --bg: #0a0b0d;
+  --card-rgb: 255, 255, 255;
+  --card-alpha: .045;
+  --card: #141519;
+  --card-hi: #1b1d22;
+  --line: rgba(255, 255, 255, .07);
+  --text: #f3f4f6;
+  --muted: #a1a6b0;
+  --dim: #6b717c;
+  --ambient: 255, 255, 255;
+  /* the key: a dark cap with a lighter top edge, so it reads as a physical button under glass */
+  --deck-cap: linear-gradient(180deg, #23252b 0%, #17181c 55%, #121316 100%);
+  --deck-cap-press: linear-gradient(180deg, #121316 0%, #17181c 100%);
+  --deck-bevel: inset 0 1px 0 rgba(255, 255, 255, .09), inset 0 -1px 0 rgba(0, 0, 0, .6), 0 2px 6px rgba(0, 0, 0, .55);
+  --deck-radius: 18px;
+}
+
+/* ---------- the page: no ambient glow, a faint angular line pattern instead ---------- */
+html[data-theme="deck"] body::before {
+  background-color: transparent;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.035' stroke-width='2'%3E%3Cpath d='M0 24h24l12 12v24l12 12h24l12-12V36l12-12'/%3E%3Cpath d='M48 0v12l12 12M24 96V84l12-12M72 96V84'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(80% 70% at 50% 40%, rgba(255, 255, 255, .035), transparent 75%);
+  background-size: 96px 96px, 100% 100%;
+  opacity: 1;
+}
+
+/* ---------- widgets: dark slabs with a hairline, the same corners as the keys ---------- */
+html[data-theme="deck"] .card:not([data-widget-surface="glass"]):not([data-widget-surface="borderless"]):not(.w-shortcuts):not(.w-processes):not(.w-quotas):not(.bare-html) {
+  background: var(--tile-card, var(--card));
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .025), rgba(255, 255, 255, 0) 40%);
+  border-color: var(--line);
+  border-radius: var(--deck-radius);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 2px 8px rgba(0, 0, 0, .45);
+}
+html[data-theme="deck"] .w-title { color: var(--muted); letter-spacing: .08em; }
+html[data-theme="deck"] .mini-btn { background: #22242a; box-shadow: var(--deck-bevel); }
+
+/* ---------- keys ----------
+   The shortcut's colour leaves the cap and goes to the icon, a lamp-like rim and the press glow, so every key is the
+   same material and the colours read as light. */
+html[data-theme="deck"] .deck-grid { gap: 10px; }
+html[data-theme="deck"] .key {
+  --k-glow: var(--k, #ffffff);
+  border-radius: var(--deck-radius);
+  border-radius: clamp(12px, 14cqmin, 22px);
+  background: var(--deck-cap);
+  border: 1px solid rgba(255, 255, 255, .06);
+  box-shadow: var(--deck-bevel);
+  gap: 6px;
+  transition: transform .09s ease, box-shadow .18s ease, border-color .18s ease;
+}
+/* keys of a Shortcuts grid are square, as on a hardware deck: as tall as the cell and centred in it. Where the cell is
+   narrower than it is tall (portrait) max-width wins and the key stays a rounded rectangle. Older WebViews without
+   aspect-ratio keep the stock full-cell keys. */
+html[data-theme="deck"] .deck-grid > .key {
+  aspect-ratio: 1 / 1;
+  width: auto;
+  max-width: 100%;
+  justify-self: center;
+}
+/* in portrait the cells are tall and narrow: size the key from the width instead */
+@media (orientation: portrait) {
+  html[data-theme="deck"] .deck-grid > .key { width: 100%; height: auto; max-height: 100%; align-self: center; }
+}
+/* a thin coloured line along the bottom of the cap: which colour the key is, without painting the whole key */
+html[data-theme="deck"] .key:not(.k-cover)::after {
+  box-shadow: inset 0 -2px 0 0 var(--k, transparent);
+  opacity: .55;
+}
+html[data-theme="deck"] .key .k-icon {
+  color: var(--k, var(--text));
+  filter: drop-shadow(0 0 6px rgba(0, 0, 0, .6));
+  font-size: clamp(22px, 11cqmin, 44px);
+}
+html[data-theme="deck"] .key .k-icon.k-icon-img img { width: 30px; height: 30px; width: clamp(22px, 11cqmin, 44px); height: clamp(22px, 11cqmin, 44px); border-radius: 8px; }
+html[data-theme="deck"] .key .k-label { color: var(--text); font-weight: 600; letter-spacing: .01em; opacity: .85; }
+
+/* pressed: the cap sinks and its rim lights up in the key's colour */
+html[data-theme="deck"] .key:active {
+  filter: none;
+  transform: scale(.96);
+  background: var(--deck-cap-press);
+  border-color: var(--k-glow);
+  box-shadow: 0 0 0 1px var(--k-glow), 0 0 18px -2px var(--k-glow), inset 0 0 14px -4px var(--k-glow);
+}
+/* a toggle that is on keeps its rim lit, and its lamp is a small red recording dot at the top right */
+html[data-theme="deck"] .key.toggle.on {
+  filter: none;
+  border-color: var(--k-glow);
+  box-shadow: 0 0 0 1px var(--k-glow), 0 0 16px -3px var(--k-glow), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+html[data-theme="deck"] .key.toggle::before { top: 8px; right: 8px; width: 8px; height: 8px; background: rgba(255, 255, 255, .14); }
+html[data-theme="deck"] .key.toggle.on::before { background: #ff3b30; box-shadow: 0 0 8px #ff3b30; }
+
+/* state rings keep their meaning */
+html[data-theme="deck"] .key.ok::after { box-shadow: inset 0 0 0 2px var(--ok); opacity: 1; }
+html[data-theme="deck"] .key.err::after { box-shadow: inset 0 0 0 2px var(--err); opacity: 1; }
+
+/* icon style "tile": the coloured tile fills most of the key, like a full-bleed key image */
+html[data-theme="deck"] .key.k-tile { background: var(--deck-cap); border-color: rgba(255, 255, 255, .06); }
+html[data-theme="deck"] .key.k-tile .k-icon { font-size: 34px; font-size: clamp(28px, 16cqmin, 58px); filter: none; }
+html[data-theme="deck"] .k-tilebg { border-radius: 24%; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 0 14px -4px var(--k, transparent); }
+
+/* a picture key keeps its picture edge to edge, under the same rim */
+html[data-theme="deck"] .key.k-cover { border-color: rgba(255, 255, 255, .08); }
+
+/* ---------- other buttons follow the keys ---------- */
+html[data-theme="deck"] .deck-button {
+  background: var(--deck-cap);
+  border-color: rgba(255, 255, 255, .06);
+  border-radius: 14px;
+  box-shadow: var(--deck-bevel);
+}
+html[data-theme="deck"] .deck-button:active { background: var(--deck-cap-press); box-shadow: 0 0 0 1px var(--accent, #fff), 0 0 14px -3px var(--accent, #fff); }
+
+/* ---------- page dots: small pills, the current one white ---------- */
+html[data-theme="deck"] #dots i { background: rgba(255, 255, 255, .22); }
+html[data-theme="deck"] #dots i.on { background: #ffffff; }
+
+/* motion off for people who ask for it */
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="deck"] .key { transition: none; }
+}
