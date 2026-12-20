@@ -2358,7 +2358,9 @@ W.shortcuts = {
       return {};
     }
     const cols = Math.min(8, Math.max(1, o.columns || 4));
-    const grid = h('div', 'deck-grid', ...list.map(keyButton));
+    // fork: "Show the label" off leaves only the icons, drawn bigger (the Big button's own switch)
+    const label = o.showLabel !== false;
+    const grid = h('div', 'deck-grid' + (label ? '' : ' no-labels'), ...list.map((s) => keyButton(s, { label })));
     grid.style.gridTemplateColumns = `repeat(${Math.min(cols, list.length)}, 1fr)`;
     grid.style.gridTemplateRows = `repeat(${Math.ceil(list.length / cols)}, 1fr)`;
     box.append(grid);

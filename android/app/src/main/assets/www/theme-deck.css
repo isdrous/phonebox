@@ -86,6 +86,11 @@ html[data-theme="deck"] .key .k-icon {
 }
 html[data-theme="deck"] .key .k-icon.k-icon-img img { width: 30px; height: 30px; width: clamp(22px, 11cqmin, 44px); height: clamp(22px, 11cqmin, 44px); border-radius: 8px; }
 html[data-theme="deck"] .key .k-label { color: var(--text); font-weight: 600; letter-spacing: .01em; opacity: .85; }
+/* Shortcuts widget with "Show the label" off: the icon alone fills about half the key (the key is the size container,
+   so the sizes follow the key and not the widget) */
+html[data-theme="deck"] .deck-grid.no-labels .key { container-type: size; }
+html[data-theme="deck"] .deck-grid.no-labels .key .k-icon { font-size: clamp(28px, 54cqmin, 110px); }
+html[data-theme="deck"] .deck-grid.no-labels .key .k-icon.k-icon-img img { width: clamp(28px, 58cqmin, 120px); height: clamp(28px, 58cqmin, 120px); border-radius: 22%; }
 
 /* pressed: the cap sinks and its rim lights up in the key's colour */
 html[data-theme="deck"] .key:active {

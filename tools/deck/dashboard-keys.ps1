@@ -18,6 +18,12 @@ $pattern = '("type"\s*:\s*"shortcuts"[\s\S]*?"columns"\s*:\s*)\d+'
 $m = [regex]::new($pattern).Match($text, $start)
 if (-not $m.Success) { throw 'Shortcuts widget on the dashboard page not found' }
 $text = $text.Substring(0, $m.Index) + $m.Groups[1].Value + $Columns + $text.Substring($m.Index + $m.Length)
+# icons only (no names under them), unless the widget already says either way
+$end = $text.IndexOf('}', $m.Index)
+if ($text.Substring($m.Index, $end - $m.Index) -notmatch '"showLabel"') {
+  $at = $m.Index + $m.Groups[1].Value.Length + "$Columns".Length
+  $text = $text.Substring(0, $at) + ', "showLabel": false' + $text.Substring($at)
+}
 [IO.File]::WriteAllText($cfg, $text, (New-Object Text.UTF8Encoding $false))
 Write-Host "Dashboard shortcuts: $Columns columns"
 
