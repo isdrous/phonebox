@@ -1912,7 +1912,9 @@ W.sessions = {
             // inside the name's column, so the bar and the list sit under the meta line across its width
             h('span', 'sess-main', h('span', 'nm', titleOf(s)), h('span', 'sess-meta', [
               folderOf(s),
-              [s.model, s.effort].filter(Boolean).join(' · ') || statusText(s),
+              // fork: a Claude Code row keeps its status (the model is in the details) and every row with a token count shows it
+              (s.tool === 'claude' ? statusText(s) : [s.model, s.effort].filter(Boolean).join(' · ') || statusText(s)),
+              s.totalTokens != null ? tokens(s.totalTokens) + ' tokens' : '',
               // the running step's name, unless the full list below already shows it (past the 50 steps sent, it doesn't)
               prog ? tpv('{done}/{total} steps', { done: prog.done, total: prog.total })
                 + (prog.current && (detail !== 'full' || !prog.steps?.some((st) => st.status === 'in_progress')) ? ' · ' + prog.current : '') : '',

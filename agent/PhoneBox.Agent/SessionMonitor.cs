@@ -1138,6 +1138,10 @@ public sealed partial class SessionMonitor(ILogger<SessionMonitor> log, ConfigSt
                     StartedAt: Long(r, "startedAt") ?? 0,
                     Pid: linuxAlive is null ? pid : null,
                     Title: titles ? ClaudeTitle(claudeDir, r, cwd, name, project) : null);
+                // the tokens the chat has used, from its transcript (fork: shown on the row and in the details)
+                if (Str(r, "sessionId") is { Length: > 0 } sid && ReadClaudeUsage(claudeDir, cwd, sid) is { } usage)
+                    s = s with { Model = usage.Model, TotalTokens = usage.Total, InputTokens = usage.TotalInput, OutputTokens = usage.Output,
+                        CachedInputTokens = usage.CacheRead, LastInputTokens = usage.LastContext };
             }
             catch { /* file was being written: retry on the next pass */ }
             if (s is not null) yield return s;
