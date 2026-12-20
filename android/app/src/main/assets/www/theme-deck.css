@@ -53,7 +53,8 @@ html[data-theme="deck"] .deck-grid { gap: 10px; }
 html[data-theme="deck"] .key {
   --k-glow: var(--k, #ffffff);
   border-radius: var(--deck-radius);
-  border-radius: clamp(12px, 14cqmin, 22px);
+  /* a share of the key's own size, so a small key (a dashboard's shortcuts) stays a rounded square, not a circle */
+  border-radius: min(22px, 20%);
   background: var(--deck-cap);
   border: 1px solid rgba(255, 255, 255, .06);
   box-shadow: var(--deck-bevel);
