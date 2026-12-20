@@ -10,7 +10,12 @@ $stamp = Get-Date -Format 'yyyy-MM-dd_HHmm'
 $backup = Join-Path ([Environment]::GetFolderPath('MyDocuments')) "Claude\Backups\PhoneBox-$stamp"
 
 Get-Process PhoneBoxAgent -ErrorAction SilentlyContinue | Stop-Process -Force
-Start-Sleep -Seconds 2
+# wait until the exe can be opened for writing: Windows can hold it for a few seconds after the process ends
+$exe = Join-Path $app 'PhoneBoxAgent.exe'
+for ($i = 0; $i -lt 30; $i++) {
+  Start-Sleep -Seconds 1
+  try { [IO.File]::Open($exe, 'Open', 'ReadWrite', 'None').Dispose(); break } catch { }
+}
 New-Item -ItemType Directory -Force $backup | Out-Null
 Copy-Item $app (Join-Path $backup 'app') -Recurse
 Copy-Item $cfg (Join-Path $backup 'config.json')

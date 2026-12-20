@@ -884,7 +884,7 @@ html.beat-3 .sess.busy .st, html.beat-4 .sess.shell .st, html.beat-2 .sess.waiti
 .sess .tl.grok { color: #f8fafc; }
 .sess-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .sess .nm { min-width: 0; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sess-meta { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sess-meta { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* The row's own step rendering (workBuddy.progressDetail): compact is one segment bar, full is the
    checklist itself. Both live inside sess-main so they wrap with it, and the grid row grows only
    when a switch actually puts steps there — a row with no list stays 44px. Colours reuse the dot's
@@ -901,7 +901,7 @@ html.beat-3 .sess.busy .st, html.beat-4 .sess.shell .st, html.beat-2 .sess.waiti
 .sess-step.completed { color: #86efac; }
 .sess-step.in_progress { color: #fcd34d; font-weight: 600; }
 .sess-step.in_progress .sess-step-mark { animation: none; }
-.sess .ds { font-size: 11px; color: var(--muted); white-space: nowrap; text-align: end; }
+.sess .ds { font-size: 12.5px; color: var(--muted); white-space: nowrap; text-align: end; }
 .sess.waiting .ds { color: #fca5a5; }
 .sess.busy .ds { color: #fcd34d; }
 .sess.completed .st, .sess.stopped .st { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
